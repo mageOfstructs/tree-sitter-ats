@@ -7,12 +7,18 @@
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
-function list(inner, delim = ",") {
-  return optional(seq(inner, repeat(seq(delim, inner))));
+function list1(inner, delim = ",") {
+  return seq(inner, repeat(seq(delim, inner)));
+}
+
+function list(inner, delim) {
+  return optional(list1(inner, delim));
 }
 
 export default grammar({
   name: "ats",
+
+  conflicts: ($) => [[$.fcall, $._expression]],
 
   rules: {
     source_file: ($) => repeat($._statement),
@@ -41,10 +47,15 @@ export default grammar({
           repeat(seq("and", $.identifier, "=", $._expression)),
         ),
       ),
+
+    function_generics_spec: ($) =>
+      seq("{", list1($.identifier), ":", $.generic_type, "}"),
     function_binding: ($) =>
       seq(
         choice("fn", "fun", "fnx"),
+        list($.function_generics_spec),
         $.identifier,
+        list($.function_generics_spec),
         $.param_list,
         optional($._function_ret_type),
         "=",
@@ -60,8 +71,16 @@ export default grammar({
           ),
         ),
       ),
-    _function_ret_type: ($) => seq(":", optional($.closure_spec), $._type),
-    typedef_binding: ($) => seq("typedef", $.identifier, "=", $._type),
+    _function_ret_type: ($) =>
+      seq(":", optional(seq("<", $._closure_end)), $._type),
+    typedef_binding: ($) =>
+      seq(
+        "typedef",
+        $.identifier,
+        optional(seq("(", list(seq($.identifier, ":", $.generic_type)), ")")),
+        "=",
+        $._type,
+      ),
     datatype_declaration: ($) =>
       seq(
         "datatype",
@@ -85,7 +104,14 @@ export default grammar({
 
     identifier: ($) => /[a-zA-Z_][a-zA-Z0-9_]*/,
     fcall: ($) =>
-      prec(2, seq(choice($.identifier, $.fcall, $.lambda), $._passed_params)),
+      seq(
+        choice(
+          seq($.identifier, list(seq("<", list($._type), ">"))),
+          $.fcall,
+          $.lambda,
+        ),
+        $._passed_params,
+      ),
     _passed_params: ($) =>
       prec(
         2,
@@ -163,7 +189,7 @@ export default grammar({
           list(
             seq(
               $._pattern,
-              optional(seq("when", $._expression)),
+              optional(seq("when", $._conditional_expression)),
               "=>",
               choice($._expression, seq("{", repeat1($._statement), "}")),
             ),
@@ -172,6 +198,8 @@ export default grammar({
         ),
       ),
 
+    _conditional_expression: ($) =>
+      choice($.unary_expression, $.binary_expression, $.identifier),
     unary_expression: ($) =>
       prec(
         5,
@@ -198,21 +226,31 @@ export default grammar({
           prec(2, seq($._expression, "<", $._expression)),
           prec(1, seq($._expression, "andalso", $._expression)),
           prec(1, seq($._expression, "orelse", $._expression)),
+          prec(
+            1,
+            seq(
+              $._expression,
+              field("infix_op", seq("\\", $.identifier)),
+              $._expression,
+            ),
+          ),
         ),
       ),
 
     param_list: ($) => seq("(", list($.typed_name), ")"),
 
     _primary_expression: ($) =>
-      choice(
-        $.number,
-        $.char,
-        $.string,
-        $.unit,
-        $.lambda,
-        $.boolean,
-        $.record_literal,
-        $.tuple_literal,
+      prec.left(
+        choice(
+          $.number,
+          $.char,
+          $.string,
+          $.unit,
+          $.lambda,
+          $.boolean,
+          $.record_literal,
+          $.tuple_literal,
+        ),
       ),
     index: ($) => /[0-9]+/,
     number: ($) => /[0-9]+\.?[0-9]*[eE]?[+-]?[0-9]*/,
@@ -227,7 +265,7 @@ export default grammar({
           seq("(", list(seq($.identifier, optional($._type_spec))), ")"),
           $.identifier,
         ),
-        optional($._type_spec),
+        optional(seq($._type_spec, optional(seq("<", $._closure_end)))),
         "=>",
         $._expression,
       ),
@@ -252,7 +290,9 @@ export default grammar({
         $.function_type,
         $.record_type,
         $.identifier,
+        $.generic,
       ),
+    generic: ($) => prec(1, seq($.identifier, "(", list($._type), ")")),
     tuple_type: ($) => $._type_list,
     record_type: ($) => seq("@{", list(seq($.identifier, "=", $._type)), "}"),
     function_type: ($) =>
@@ -260,7 +300,7 @@ export default grammar({
         1,
         seq(
           choice($._type_list, $._type),
-          choice("->", seq("-", $.closure_spec)),
+          choice("->", $.closure_spec),
           $._type,
         ),
       ),
@@ -285,7 +325,9 @@ export default grammar({
         "usint",
         "string",
       ),
-    closure_spec: ($) => choice("<cloref1>", "<cloref>"),
+    generic_type: ($) => choice("t@ype", "type", "t0p"),
+    closure_spec: ($) => seq(choice("=<", "-<"), $._closure_end),
+    _closure_end: ($) => choice("cloref1>", "cloref>"),
 
     block_comment: ($) =>
       choice(
