@@ -18,7 +18,11 @@ function list(inner, delim) {
 export default grammar({
   name: "ats",
 
-  conflicts: ($) => [[$.fcall, $._expression]],
+  conflicts: ($) => [
+    [$.fcall, $._expression, $.ftempl_application],
+    [$.fcall, $._expression],
+    [$.fcall, $.ftempl_application],
+  ],
 
   rules: {
     source_file: ($) => repeat($._statement),
@@ -72,7 +76,7 @@ export default grammar({
         ),
       ),
     _function_ret_type: ($) =>
-      seq(":", optional(seq("<", $._closure_end)), $._type),
+      seq(choice(":", seq(":<", $._closure_end)), $._type),
     typedef_binding: ($) =>
       seq(
         "typedef",
@@ -106,7 +110,7 @@ export default grammar({
     fcall: ($) =>
       seq(
         choice(
-          seq($.identifier, list(seq("<", list($._type), ">"))),
+          seq(choice($.identifier, $.special_fname), optional($.type_params)),
           $.fcall,
           $.lambda,
         ),
@@ -151,7 +155,6 @@ export default grammar({
     _expression: ($) =>
       choice(
         $.identifier,
-        $.fcall,
         $._primary_expression,
         $.unary_expression,
         $.binary_expression,
@@ -160,8 +163,11 @@ export default grammar({
         $.if_expr,
         $.seq_expr,
         $.case_expr,
+        $.fcall,
+        $.ftempl_application,
       ),
 
+    ftempl_application: ($) => seq($.identifier, $.type_params),
     seq_expr: ($) =>
       choice(
         seq("(", list($._expression, ";"), optional(";"), ")"),
@@ -288,6 +294,7 @@ export default grammar({
         "}",
         field("type", optional($._type_spec)),
       ),
+    special_fname: ($) => choice("$extfcall"),
 
     typed_name: ($) => seq($.identifier, $._type_spec),
     _type_spec: ($) => seq(":", $._type),
