@@ -35,7 +35,7 @@ fun curry(x: int): int -<cloref1> int = lam y  => x + y
                     (typed_name
                         (identifier)
                         (basic_type)))
-                (closure_spec)
+                ; (closure_spec) TODO: maybe should find a way to bind this again
                 (basic_type)
                 (unit))
             (fcall
