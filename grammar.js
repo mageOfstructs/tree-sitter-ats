@@ -81,19 +81,28 @@ export default grammar({
       seq(
         "typedef",
         $.identifier,
-        optional(seq("(", list(seq($.identifier, ":", $.generic_type)), ")")),
+        optional($._typedecl_generic_params),
         "=",
         $._type,
       ),
+    _typedecl_generic_params: ($) =>
+      seq("(", list(seq($.identifier, ":", $.generic_type)), ")"),
     datatype_declaration: ($) =>
       seq(
         "datatype",
         $.identifier,
+        optional($._typedecl_generic_params),
         "=",
         optional("|"),
         list($.constructor, "|"),
       ),
-    constructor: ($) => seq($.identifier, "of", $._type),
+    constructor: ($) =>
+      seq(
+        $.identifier,
+        optional(seq("(", list1($.identifier), ")")),
+        "of",
+        $._type,
+      ),
 
     local_block: ($) =>
       seq(
@@ -298,13 +307,15 @@ export default grammar({
     _type_spec: ($) => seq(":", $._type),
     _type_list: ($) => seq("(", list($._type), ")"),
     _type: ($) =>
-      choice(
-        $.basic_type,
-        $.tuple_type,
-        $.function_type,
-        $.record_type,
-        $.identifier,
-        $.generic,
+      prec.left(
+        choice(
+          $.basic_type,
+          $.tuple_type,
+          $.function_type,
+          $.record_type,
+          seq($.identifier, optional($._type)),
+          $.generic,
+        ),
       ),
     generic: ($) => prec(1, seq($.identifier, "(", list($._type), ")")),
     tuple_type: ($) => $._type_list,
