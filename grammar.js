@@ -111,6 +111,7 @@ export default grammar({
           $.lambda,
         ),
         $._passed_params,
+      ),
 
     _inner_type_params: ($) => seq(list1($._type)),
     type_params: ($) =>
