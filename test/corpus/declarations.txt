@@ -19,6 +19,8 @@ val c = '"'
 
 val __species = "dragon" and is = "cute"
 
+val _ = x < 0
+
 ---
 
 (source_file
@@ -74,4 +76,9 @@ val __species = "dragon" and is = "cute"
         (string)
         (identifier)
         (string))
+    (binding
+        (identifier)
+        (binary_expression
+            (identifier)
+            (number)))
 )
