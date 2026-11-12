@@ -30,8 +30,8 @@ fn foo(r: @{ x= double, y=double, z =float }) = ()
             (identifier)
             (number)
             (identifier)
-            (number)
-            (identifier)))
+            (number))
+        (identifier))
     (binding
         (identifier)
         (record_type
