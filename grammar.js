@@ -49,13 +49,13 @@ export default grammar({
       ),
 
     function_generics_spec: ($) =>
-      seq("{", list1($.identifier), ":", $.generic_type, "}"),
+      seq(list1($.identifier), ":", choice($.generic_type, $.basic_type), "}"),
     function_binding: ($) =>
       seq(
         choice("fn", "fun", "fnx"),
-        list($.function_generics_spec),
+        repeat(seq("{", $.function_generics_spec)),
         $.identifier,
-        list($.function_generics_spec),
+        repeat(seq("{", $.function_generics_spec)),
         $.param_list,
         optional($._function_ret_type),
         "=",
@@ -111,6 +111,14 @@ export default grammar({
           $.lambda,
         ),
         $._passed_params,
+
+    _inner_type_params: ($) => seq(list1($._type)),
+    type_params: ($) =>
+      seq(
+        "<",
+        $._inner_type_params,
+        repeat(seq("><", $._inner_type_params)),
+        ">",
       ),
     _passed_params: ($) =>
       prec(
@@ -266,7 +274,7 @@ export default grammar({
           $.identifier,
         ),
         optional(seq($._type_spec, optional(seq("<", $._closure_end)))),
-        "=>",
+        choice("=>", seq("=<", $._closure_end)),
         $._expression,
       ),
 
@@ -326,7 +334,7 @@ export default grammar({
         "string",
       ),
     generic_type: ($) => choice("t@ype", "type", "t0p"),
-    closure_spec: ($) => seq(choice("=<", "-<"), $._closure_end),
+    closure_spec: ($) => seq("-<", $._closure_end),
     _closure_end: ($) => choice("cloref1>", "cloref>"),
 
     block_comment: ($) =>
