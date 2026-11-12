@@ -1,0 +1,49 @@
+======
+Tuples
+======
+
+val xyz = ('A', 1, 2.0) // "flat tuple"
+val x = xyz.0 and y = xyz.1 and z = xyz.2
+val (x, y, z) = xyz // pattern matching!
+
+//     There must be a space between ( and 'A !
+val xyz_boxed = '( 'A', 1, 2.9) // "boxed tuple" (i.e. heap-allocated tuple)
+
+---
+
+(source_file
+    (binding
+        (identifier)
+        (tuple_literal
+            (char)
+            (number)
+            (number)))
+    (single_comment)
+    (binding
+        (identifier)
+        (unary_expression
+            (identifier)
+            (index))
+        (identifier)
+        (unary_expression
+            (identifier)
+            (index))
+        (identifier)
+        (unary_expression
+            (identifier)
+            (index)))
+    (binding
+        (tuple_dpattern
+            (identifier)
+            (identifier)
+            (identifier))
+        (identifier))
+    (single_comment)
+    (single_comment)
+    (binding
+        (identifier)
+        (tuple_literal
+            (char)
+            (number)
+            (number)))
+    (single_comment))
