@@ -38,6 +38,14 @@ in case+ 0 of
     | _ (*x = 0*)  => ()
 end
 
+val () = case+ t0 of
+    | E () => ()
+    | B (t1, k, t2) => {
+        val () = bstree_inord(t1, fwork)
+        val () = fwork(k)
+        val () = bstree_inord(t2, fwork)
+    }
+
 ---
 
 (source_file
@@ -131,4 +139,33 @@ end
                 (unit)
                 (identifier)
                 (block_comment)
-                (unit)))))
+                (unit))))
+    (binding
+        (tuple_dpattern)
+        (case_expr
+            (identifier)
+            (cons_dpattern
+                (identifier))
+            (unit)
+            (cons_dpattern
+                (identifier)
+                (identifier)
+                (identifier)
+                (identifier))
+            (binding
+                (tuple_dpattern)
+                (fcall
+                    (identifier)
+                    (identifier)
+                    (identifier)))
+            (binding
+                (tuple_dpattern)
+                (fcall
+                    (identifier)
+                    (identifier)))
+            (binding
+                (tuple_dpattern)
+                (fcall
+                    (identifier)
+                    (identifier)
+                    (identifier))))))
