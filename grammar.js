@@ -60,7 +60,7 @@ export default grammar({
         repeat(seq("{", $.function_generics_spec)),
         $.identifier,
         repeat(seq("{", $.function_generics_spec)),
-        $.param_list,
+        repeat1($.param_list),
         optional($._function_ret_type),
         "=",
         $._expression,
@@ -256,15 +256,18 @@ export default grammar({
 
     _primary_expression: ($) =>
       prec.left(
-        choice(
-          $.number,
-          $.char,
-          $.string,
-          $.unit,
-          $.lambda,
-          $.boolean,
-          $.record_literal,
-          $.tuple_literal,
+        seq(
+          choice(
+            $.number,
+            $.char,
+            $.string,
+            $.unit,
+            $.lambda,
+            $.boolean,
+            $.record_literal,
+            $.tuple_literal,
+          ),
+          field("type", optional($._type_spec)),
         ),
       ),
     index: ($) => /[0-9]+/,
@@ -288,12 +291,7 @@ export default grammar({
     tuple_literal: ($) =>
       prec(1, seq(choice("@(", "'(", "("), list($._expression), ")")),
     record_literal: ($) =>
-      seq(
-        choice("@{", "'{"),
-        list(seq($.identifier, "=", $._expression)),
-        "}",
-        field("type", optional($._type_spec)),
-      ),
+      seq(choice("@{", "'{"), list(seq($.identifier, "=", $._expression)), "}"),
     special_fname: ($) => choice("$extfcall"),
 
     typed_name: ($) => seq($.identifier, $._type_spec),
