@@ -1866,11 +1866,6 @@
     "fields": {}
   },
   {
-    "type": "string",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "tuple_dpattern",
     "named": true,
     "fields": {},
@@ -2412,10 +2407,6 @@
     }
   },
   {
-    "type": "\"",
-    "named": false
-  },
-  {
     "type": "$extfcall",
     "named": false
   },
@@ -2714,6 +2705,10 @@
   {
     "type": "string",
     "named": false
+  },
+  {
+    "type": "string",
+    "named": true
   },
   {
     "type": "t0p",

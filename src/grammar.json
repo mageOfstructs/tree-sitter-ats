@@ -2106,21 +2106,8 @@
       ]
     },
     "string": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "\""
-        },
-        {
-          "type": "PATTERN",
-          "value": "[^\"]*"
-        },
-        {
-          "type": "STRING",
-          "value": "\""
-        }
-      ]
+      "type": "PATTERN",
+      "value": "\"(\\\\[\\s\\S]|[^\"\\\\])*\""
     },
     "boolean": {
       "type": "CHOICE",
