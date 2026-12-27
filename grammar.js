@@ -282,7 +282,7 @@ export default grammar({
     index: ($) => /[0-9]+/,
     number: ($) => /[0-9]+\.?[0-9]*[eE]?[+-]?[0-9]*/,
     char: ($) => seq("'", /[^'\\]|(\\.)/, "'"),
-    string: ($) => seq('"', /[^"]*/, '"'),
+    string: ($) => /"(\\[\s\S]|[^"\\])*"/,
     boolean: ($) => choice("true", "false"),
     unit: ($) => "()",
     lambda: ($) =>

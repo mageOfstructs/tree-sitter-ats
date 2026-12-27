@@ -1,0 +1,27 @@
+=========
+Strings
+=========
+
+val plain = "hello"
+val escaped_quote = "say \"hi\""
+val backslash = "c:\\"
+val escape_seq = "tab\there"
+val hex_escape = "\x41"
+val octal_escape = "\101"
+val continuation = "line one \
+line two"
+val empty = ""
+val in_comment_style = "(* not a comment here *)"
+
+---
+
+(source_file
+  (binding (identifier) (string))
+  (binding (identifier) (string))
+  (binding (identifier) (string))
+  (binding (identifier) (string))
+  (binding (identifier) (string))
+  (binding (identifier) (string))
+  (binding (identifier) (string))
+  (binding (identifier) (string))
+  (binding (identifier) (string)))
