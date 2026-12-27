@@ -7,7 +7,56 @@
   {
     "type": "binary_expression",
     "named": true,
-    "fields": {},
+    "fields": {
+      "infix_op": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "\\",
+            "named": false
+          },
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": ":",
+            "named": false
+          },
+          {
+            "type": "basic_type",
+            "named": true
+          },
+          {
+            "type": "function_type",
+            "named": true
+          },
+          {
+            "type": "generic",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "record_type",
+            "named": true
+          },
+          {
+            "type": "tuple_type",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": true,
@@ -21,11 +70,19 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "char",
           "named": true
         },
         {
           "type": "fcall",
+          "named": true
+        },
+        {
+          "type": "ftempl_application",
           "named": true
         },
         {
@@ -50,6 +107,10 @@
         },
         {
           "type": "record_literal",
+          "named": true
+        },
+        {
+          "type": "seq_expr",
           "named": true
         },
         {
@@ -78,7 +139,42 @@
   {
     "type": "binding",
     "named": true,
-    "fields": {},
+    "fields": {
+      "type": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": ":",
+            "named": false
+          },
+          {
+            "type": "basic_type",
+            "named": true
+          },
+          {
+            "type": "function_type",
+            "named": true
+          },
+          {
+            "type": "generic",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "record_type",
+            "named": true
+          },
+          {
+            "type": "tuple_type",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": true,
@@ -96,7 +192,15 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "char",
+          "named": true
+        },
+        {
+          "type": "cons_dpattern",
           "named": true
         },
         {
@@ -104,7 +208,15 @@
           "named": true
         },
         {
+          "type": "ftempl_application",
+          "named": true
+        },
+        {
           "type": "function_type",
+          "named": true
+        },
+        {
+          "type": "generic",
           "named": true
         },
         {
@@ -137,6 +249,10 @@
         },
         {
           "type": "record_type",
+          "named": true
+        },
+        {
+          "type": "seq_expr",
           "named": true
         },
         {
@@ -182,14 +298,303 @@
     "fields": {}
   },
   {
+    "type": "case_expr",
+    "named": true,
+    "fields": {
+      "type": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": ":",
+            "named": false
+          },
+          {
+            "type": "basic_type",
+            "named": true
+          },
+          {
+            "type": "function_type",
+            "named": true
+          },
+          {
+            "type": "generic",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "record_type",
+            "named": true
+          },
+          {
+            "type": "tuple_type",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "binary_expression",
+          "named": true
+        },
+        {
+          "type": "binding",
+          "named": true
+        },
+        {
+          "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "case_expr",
+          "named": true
+        },
+        {
+          "type": "char",
+          "named": true
+        },
+        {
+          "type": "cons_dpattern",
+          "named": true
+        },
+        {
+          "type": "cpp_directive",
+          "named": true
+        },
+        {
+          "type": "datatype_declaration",
+          "named": true
+        },
+        {
+          "type": "fcall",
+          "named": true
+        },
+        {
+          "type": "ftempl_application",
+          "named": true
+        },
+        {
+          "type": "function_binding",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "if_expr",
+          "named": true
+        },
+        {
+          "type": "impl",
+          "named": true
+        },
+        {
+          "type": "lambda",
+          "named": true
+        },
+        {
+          "type": "let_expr",
+          "named": true
+        },
+        {
+          "type": "local_block",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "record_dpattern",
+          "named": true
+        },
+        {
+          "type": "record_literal",
+          "named": true
+        },
+        {
+          "type": "seq_expr",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "tuple_dpattern",
+          "named": true
+        },
+        {
+          "type": "tuple_literal",
+          "named": true
+        },
+        {
+          "type": "typedef_binding",
+          "named": true
+        },
+        {
+          "type": "unary_expression",
+          "named": true
+        },
+        {
+          "type": "unit",
+          "named": true
+        },
+        {
+          "type": "where_expr",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "char",
     "named": true,
     "fields": {}
   },
   {
-    "type": "fcall",
+    "type": "closure_spec",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "cons_dpattern",
     "named": true,
     "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "cons_dpattern",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "record_dpattern",
+          "named": true
+        },
+        {
+          "type": "tuple_dpattern",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "constructor",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "basic_type",
+          "named": true
+        },
+        {
+          "type": "function_type",
+          "named": true
+        },
+        {
+          "type": "generic",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "record_type",
+          "named": true
+        },
+        {
+          "type": "tuple_type",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "datatype_declaration",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "constructor",
+          "named": true
+        },
+        {
+          "type": "generic_type",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "eof_comment",
+    "named": true,
+    "extra": true,
+    "fields": {}
+  },
+  {
+    "type": "fcall",
+    "named": true,
+    "fields": {
+      "type": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": ":",
+            "named": false
+          },
+          {
+            "type": "basic_type",
+            "named": true
+          },
+          {
+            "type": "function_type",
+            "named": true
+          },
+          {
+            "type": "generic",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "record_type",
+            "named": true
+          },
+          {
+            "type": "tuple_type",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": true,
@@ -203,11 +608,19 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "char",
           "named": true
         },
         {
           "type": "fcall",
+          "named": true
+        },
+        {
+          "type": "ftempl_application",
           "named": true
         },
         {
@@ -235,11 +648,23 @@
           "named": true
         },
         {
+          "type": "seq_expr",
+          "named": true
+        },
+        {
+          "type": "special_fname",
+          "named": true
+        },
+        {
           "type": "string",
           "named": true
         },
         {
           "type": "tuple_literal",
+          "named": true
+        },
+        {
+          "type": "type_params",
           "named": true
         },
         {
@@ -258,9 +683,63 @@
     }
   },
   {
-    "type": "function_binding",
+    "type": "ftempl_application",
     "named": true,
     "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "type_params",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "function_binding",
+    "named": true,
+    "fields": {
+      "type": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": ":",
+            "named": false
+          },
+          {
+            "type": "basic_type",
+            "named": true
+          },
+          {
+            "type": "function_type",
+            "named": true
+          },
+          {
+            "type": "generic",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "record_type",
+            "named": true
+          },
+          {
+            "type": "tuple_type",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": true,
@@ -278,6 +757,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "char",
           "named": true
         },
@@ -286,7 +769,19 @@
           "named": true
         },
         {
+          "type": "ftempl_application",
+          "named": true
+        },
+        {
+          "type": "function_generics_spec",
+          "named": true
+        },
+        {
           "type": "function_type",
+          "named": true
+        },
+        {
+          "type": "generic",
           "named": true
         },
         {
@@ -322,6 +817,10 @@
           "named": true
         },
         {
+          "type": "seq_expr",
+          "named": true
+        },
+        {
           "type": "string",
           "named": true
         },
@@ -349,6 +848,29 @@
     }
   },
   {
+    "type": "function_generics_spec",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "basic_type",
+          "named": true
+        },
+        {
+          "type": "generic_type",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "function_type",
     "named": true,
     "fields": {},
@@ -361,7 +883,15 @@
           "named": true
         },
         {
+          "type": "closure_spec",
+          "named": true
+        },
+        {
           "type": "function_type",
+          "named": true
+        },
+        {
+          "type": "generic",
           "named": true
         },
         {
@@ -380,9 +910,84 @@
     }
   },
   {
-    "type": "if_expr",
+    "type": "generic",
     "named": true,
     "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "basic_type",
+          "named": true
+        },
+        {
+          "type": "function_type",
+          "named": true
+        },
+        {
+          "type": "generic",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "record_type",
+          "named": true
+        },
+        {
+          "type": "tuple_type",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "generic_type",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "if_expr",
+    "named": true,
+    "fields": {
+      "type": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": ":",
+            "named": false
+          },
+          {
+            "type": "basic_type",
+            "named": true
+          },
+          {
+            "type": "function_type",
+            "named": true
+          },
+          {
+            "type": "generic",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "record_type",
+            "named": true
+          },
+          {
+            "type": "tuple_type",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": true,
@@ -396,11 +1001,19 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "char",
           "named": true
         },
         {
           "type": "fcall",
+          "named": true
+        },
+        {
+          "type": "ftempl_application",
           "named": true
         },
         {
@@ -425,6 +1038,10 @@
         },
         {
           "type": "record_literal",
+          "named": true
+        },
+        {
+          "type": "seq_expr",
           "named": true
         },
         {
@@ -453,7 +1070,42 @@
   {
     "type": "impl",
     "named": true,
-    "fields": {},
+    "fields": {
+      "type": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": ":",
+            "named": false
+          },
+          {
+            "type": "basic_type",
+            "named": true
+          },
+          {
+            "type": "function_type",
+            "named": true
+          },
+          {
+            "type": "generic",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "record_type",
+            "named": true
+          },
+          {
+            "type": "tuple_type",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": true,
@@ -467,11 +1119,19 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "char",
           "named": true
         },
         {
           "type": "fcall",
+          "named": true
+        },
+        {
+          "type": "ftempl_application",
           "named": true
         },
         {
@@ -503,6 +1163,10 @@
           "named": true
         },
         {
+          "type": "seq_expr",
+          "named": true
+        },
+        {
           "type": "string",
           "named": true
         },
@@ -528,7 +1192,42 @@
   {
     "type": "lambda",
     "named": true,
-    "fields": {},
+    "fields": {
+      "type": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": ":",
+            "named": false
+          },
+          {
+            "type": "basic_type",
+            "named": true
+          },
+          {
+            "type": "function_type",
+            "named": true
+          },
+          {
+            "type": "generic",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "record_type",
+            "named": true
+          },
+          {
+            "type": "tuple_type",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": true,
@@ -546,6 +1245,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "char",
           "named": true
         },
@@ -554,7 +1257,15 @@
           "named": true
         },
         {
+          "type": "ftempl_application",
+          "named": true
+        },
+        {
           "type": "function_type",
+          "named": true
+        },
+        {
+          "type": "generic",
           "named": true
         },
         {
@@ -583,6 +1294,10 @@
         },
         {
           "type": "record_type",
+          "named": true
+        },
+        {
+          "type": "seq_expr",
           "named": true
         },
         {
@@ -615,7 +1330,42 @@
   {
     "type": "let_expr",
     "named": true,
-    "fields": {},
+    "fields": {
+      "type": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": ":",
+            "named": false
+          },
+          {
+            "type": "basic_type",
+            "named": true
+          },
+          {
+            "type": "function_type",
+            "named": true
+          },
+          {
+            "type": "generic",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "record_type",
+            "named": true
+          },
+          {
+            "type": "tuple_type",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": true,
@@ -633,11 +1383,19 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "char",
           "named": true
         },
         {
           "type": "fcall",
+          "named": true
+        },
+        {
+          "type": "ftempl_application",
           "named": true
         },
         {
@@ -666,6 +1424,10 @@
         },
         {
           "type": "record_literal",
+          "named": true
+        },
+        {
+          "type": "seq_expr",
           "named": true
         },
         {
@@ -709,6 +1471,10 @@
         },
         {
           "type": "cpp_directive",
+          "named": true
+        },
+        {
+          "type": "datatype_declaration",
           "named": true
         },
         {
@@ -758,7 +1524,19 @@
             "named": false
           },
           {
+            "type": "cons_dpattern",
+            "named": true
+          },
+          {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "record_dpattern",
+            "named": true
+          },
+          {
+            "type": "tuple_dpattern",
             "named": true
           }
         ]
@@ -783,6 +1561,10 @@
           },
           {
             "type": "function_type",
+            "named": true
+          },
+          {
+            "type": "generic",
             "named": true
           },
           {
@@ -813,11 +1595,19 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "char",
           "named": true
         },
         {
           "type": "fcall",
+          "named": true
+        },
+        {
+          "type": "ftempl_application",
           "named": true
         },
         {
@@ -842,6 +1632,10 @@
         },
         {
           "type": "record_literal",
+          "named": true
+        },
+        {
+          "type": "seq_expr",
           "named": true
         },
         {
@@ -884,6 +1678,10 @@
           "named": true
         },
         {
+          "type": "generic",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },
@@ -893,6 +1691,124 @@
         },
         {
           "type": "tuple_type",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "seq_expr",
+    "named": true,
+    "fields": {
+      "type": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": ":",
+            "named": false
+          },
+          {
+            "type": "basic_type",
+            "named": true
+          },
+          {
+            "type": "function_type",
+            "named": true
+          },
+          {
+            "type": "generic",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "record_type",
+            "named": true
+          },
+          {
+            "type": "tuple_type",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "binary_expression",
+          "named": true
+        },
+        {
+          "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "case_expr",
+          "named": true
+        },
+        {
+          "type": "char",
+          "named": true
+        },
+        {
+          "type": "fcall",
+          "named": true
+        },
+        {
+          "type": "ftempl_application",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "if_expr",
+          "named": true
+        },
+        {
+          "type": "lambda",
+          "named": true
+        },
+        {
+          "type": "let_expr",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "record_literal",
+          "named": true
+        },
+        {
+          "type": "seq_expr",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "tuple_literal",
+          "named": true
+        },
+        {
+          "type": "unary_expression",
+          "named": true
+        },
+        {
+          "type": "unit",
+          "named": true
+        },
+        {
+          "type": "where_expr",
           "named": true
         }
       ]
@@ -922,6 +1838,10 @@
           "named": true
         },
         {
+          "type": "datatype_declaration",
+          "named": true
+        },
+        {
           "type": "function_binding",
           "named": true
         },
@@ -941,6 +1861,11 @@
     }
   },
   {
+    "type": "special_fname",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "string",
     "named": true,
     "fields": {}
@@ -954,7 +1879,19 @@
       "required": false,
       "types": [
         {
+          "type": "cons_dpattern",
+          "named": true
+        },
+        {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "record_dpattern",
+          "named": true
+        },
+        {
+          "type": "tuple_dpattern",
           "named": true
         }
       ]
@@ -963,7 +1900,42 @@
   {
     "type": "tuple_literal",
     "named": true,
-    "fields": {},
+    "fields": {
+      "type": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": ":",
+            "named": false
+          },
+          {
+            "type": "basic_type",
+            "named": true
+          },
+          {
+            "type": "function_type",
+            "named": true
+          },
+          {
+            "type": "generic",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "record_type",
+            "named": true
+          },
+          {
+            "type": "tuple_type",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": false,
@@ -977,11 +1949,19 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "char",
           "named": true
         },
         {
           "type": "fcall",
+          "named": true
+        },
+        {
+          "type": "ftempl_application",
           "named": true
         },
         {
@@ -1006,6 +1986,10 @@
         },
         {
           "type": "record_literal",
+          "named": true
+        },
+        {
+          "type": "seq_expr",
           "named": true
         },
         {
@@ -1048,6 +2032,45 @@
           "named": true
         },
         {
+          "type": "generic",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "record_type",
+          "named": true
+        },
+        {
+          "type": "tuple_type",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "type_params",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "basic_type",
+          "named": true
+        },
+        {
+          "type": "function_type",
+          "named": true
+        },
+        {
+          "type": "generic",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },
@@ -1076,6 +2099,10 @@
         },
         {
           "type": "function_type",
+          "named": true
+        },
+        {
+          "type": "generic",
           "named": true
         },
         {
@@ -1110,6 +2137,14 @@
           "named": true
         },
         {
+          "type": "generic",
+          "named": true
+        },
+        {
+          "type": "generic_type",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },
@@ -1127,7 +2162,42 @@
   {
     "type": "unary_expression",
     "named": true,
-    "fields": {},
+    "fields": {
+      "type": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": ":",
+            "named": false
+          },
+          {
+            "type": "basic_type",
+            "named": true
+          },
+          {
+            "type": "function_type",
+            "named": true
+          },
+          {
+            "type": "generic",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "record_type",
+            "named": true
+          },
+          {
+            "type": "tuple_type",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": true,
@@ -1141,11 +2211,19 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "char",
           "named": true
         },
         {
           "type": "fcall",
+          "named": true
+        },
+        {
+          "type": "ftempl_application",
           "named": true
         },
         {
@@ -1177,6 +2255,10 @@
           "named": true
         },
         {
+          "type": "seq_expr",
+          "named": true
+        },
+        {
           "type": "string",
           "named": true
         },
@@ -1202,7 +2284,42 @@
   {
     "type": "where_expr",
     "named": true,
-    "fields": {},
+    "fields": {
+      "type": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": ":",
+            "named": false
+          },
+          {
+            "type": "basic_type",
+            "named": true
+          },
+          {
+            "type": "function_type",
+            "named": true
+          },
+          {
+            "type": "generic",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "record_type",
+            "named": true
+          },
+          {
+            "type": "tuple_type",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": true,
@@ -1220,11 +2337,19 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "char",
           "named": true
         },
         {
           "type": "fcall",
+          "named": true
+        },
+        {
+          "type": "ftempl_application",
           "named": true
         },
         {
@@ -1253,6 +2378,10 @@
         },
         {
           "type": "record_literal",
+          "named": true
+        },
+        {
+          "type": "seq_expr",
           "named": true
         },
         {
@@ -1287,6 +2416,10 @@
     "named": false
   },
   {
+    "type": "$extfcall",
+    "named": false
+  },
+  {
     "type": "'",
     "named": false
   },
@@ -1300,6 +2433,10 @@
   },
   {
     "type": "(",
+    "named": false
+  },
+  {
+    "type": "(*",
     "named": false
   },
   {
@@ -1323,6 +2460,10 @@
     "named": false
   },
   {
+    "type": "-<",
+    "named": false
+  },
+  {
     "type": "->",
     "named": false
   },
@@ -1339,11 +2480,27 @@
     "named": false
   },
   {
+    "type": "/*",
+    "named": false
+  },
+  {
     "type": "//",
     "named": false
   },
   {
+    "type": "////",
+    "named": false
+  },
+  {
     "type": ":",
+    "named": false
+  },
+  {
+    "type": ":<",
+    "named": false
+  },
+  {
+    "type": ";",
     "named": false
   },
   {
@@ -1363,11 +2520,19 @@
     "named": false
   },
   {
+    "type": "=<",
+    "named": false
+  },
+  {
     "type": "=>",
     "named": false
   },
   {
     "type": ">",
+    "named": false
+  },
+  {
+    "type": "><",
     "named": false
   },
   {
@@ -1383,6 +2548,14 @@
     "named": false
   },
   {
+    "type": "\\",
+    "named": false
+  },
+  {
+    "type": "_",
+    "named": false
+  },
+  {
     "type": "and",
     "named": false
   },
@@ -1391,7 +2564,23 @@
     "named": false
   },
   {
+    "type": "begin",
+    "named": false
+  },
+  {
     "type": "bool",
+    "named": false
+  },
+  {
+    "type": "case",
+    "named": false
+  },
+  {
+    "type": "case+",
+    "named": false
+  },
+  {
+    "type": "case-",
     "named": false
   },
   {
@@ -1399,8 +2588,20 @@
     "named": false
   },
   {
+    "type": "cloref1>",
+    "named": false
+  },
+  {
+    "type": "cloref>",
+    "named": false
+  },
+  {
     "type": "cpp_directive",
     "named": true
+  },
+  {
+    "type": "datatype",
+    "named": false
   },
   {
     "type": "double",
@@ -1487,6 +2688,10 @@
     "named": true
   },
   {
+    "type": "of",
+    "named": false
+  },
+  {
     "type": "orelse",
     "named": false
   },
@@ -1511,11 +2716,23 @@
     "named": false
   },
   {
+    "type": "t0p",
+    "named": false
+  },
+  {
+    "type": "t@ype",
+    "named": false
+  },
+  {
     "type": "then",
     "named": false
   },
   {
     "type": "true",
+    "named": false
+  },
+  {
+    "type": "type",
     "named": false
   },
   {
@@ -1551,7 +2768,19 @@
     "named": false
   },
   {
+    "type": "val+",
+    "named": false
+  },
+  {
+    "type": "val-",
+    "named": false
+  },
+  {
     "type": "void",
+    "named": false
+  },
+  {
+    "type": "when",
     "named": false
   },
   {
@@ -1560,6 +2789,10 @@
   },
   {
     "type": "{",
+    "named": false
+  },
+  {
+    "type": "|",
     "named": false
   },
   {
